@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Number Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Prime Number Checker</h1>
+      <p class="subtitle">
+        Verify whether a whole number is prime.
+      </p>
+    </header>
+
+    <form id="prime-form" class="checker-form" novalidate>
+      <label for="number-input" class="input-label">Enter a whole number</label>
+      <div class="input-group">
+        <input
+          type="text"
+          id="number-input"
+          name="number"
+          inputmode="numeric"
+          placeholder="1, 2, 3, 4, ..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="check-btn">Check</button>
+      </div>
+    </form>
+
+    <section id="result-panel" class="result-panel" aria-live="polite">
+      <p class="result-placeholder">Enter a number above to check its primality.</p>
+    </section>
+  </main>
+</body>
+</html>
