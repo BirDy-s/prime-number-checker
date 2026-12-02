@@ -49,9 +49,30 @@ function evaluatePrime(n) {
     };
   }
 
+  const limit = Math.floor(Math.sqrt(n));
+
+  for (let i = 11; i <= limit; i += 6) {
+    if (n % i === 0) {
+      return {
+        isPrime: false,
+        reason: `${n} is composite because it is divisible by ${i} (${n} = ${i} x ${n / i}).`,
+        smallestFactor: i,
+      };
+    }
+
+    const nextCandidate = i + 2;
+    if (nextCandidate <= limit && n % nextCandidate === 0) {
+      return {
+        isPrime: false,
+        reason: `${n} is composite because it is divisible by ${nextCandidate} (${n} = ${nextCandidate} x ${n / nextCandidate}).`,
+        smallestFactor: nextCandidate,
+      };
+    }
+  }
+
   return {
-    isPrime: null,
-    reason: `${n} is not divisible by 2, 3, 5, or 7 — general and check will be added in Milestone 4.`,
+    isPrime: true,
+    reason: `${n} is prime, no divisors exist between 2 and √${n} (${limit}).`,
     smallestFactor: null,
   };
 }
@@ -69,14 +90,9 @@ function evaluatePrime(n) {
     const num = Number(input.value.trim());
     const outcome = evaluatePrime(num);
 
-    if (outcome.isPrime === true) {
-      resultBadge.textContent = `${num} is Prime Number!`;
-    } else if (outcome.isPrime === false) {
-      resultBadge.textContent = `${num} is NOT Prime Number!`;
-    } else {
-      resultBadge.textContent = "Pending Next Milestone";
-    }
-
+    resultBadge.textContent = outcome.isPrime
+      ? `${num.toLocaleString()} is Prime Number!`
+      : `${num.toLocaleString()} is NOT Prime Number!`;
     resultExplanation.textContent = outcome.reason;
   });
 })();
