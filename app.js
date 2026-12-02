@@ -1,6 +1,8 @@
 "use strict";
 
+// Checks whether a whole number (n) is prime
 function evaluatePrime(n) {
+  // Numbers (< 2) are never prime
   if (n < 2) {
     return {
       isPrime: false,
@@ -9,6 +11,7 @@ function evaluatePrime(n) {
     };
   }
 
+  // Handle 4 single prime numbers directly
   if (n === 2 || n === 3 || n === 5 || n === 7) {
     return {
       isPrime: true,
@@ -17,6 +20,7 @@ function evaluatePrime(n) {
     };
   }
 
+  // Filter any number divisible by 2, 3, 5, or 7
   if (n % 2 === 0) {
     return {
       isPrime: false,
@@ -49,8 +53,10 @@ function evaluatePrime(n) {
     };
   }
 
+  // Check potential divisors up to square root of n
   const limit = Math.floor(Math.sqrt(n));
 
+  // Skip multiples of 2 and 3 by stepping 6 at a time (6k ± 1 Rules)
   for (let i = 11; i <= limit; i += 6) {
     if (n % i === 0) {
       return {
@@ -70,6 +76,7 @@ function evaluatePrime(n) {
     }
   }
 
+  // The number is Prime result information
   return {
     isPrime: true,
     reason: `${n} is prime, no divisors exist between 2 and √${n} (${limit}).`,
@@ -77,14 +84,16 @@ function evaluatePrime(n) {
   };
 }
 
-
+// Cleans and validates user input before doing any math
 function parseAndValidateInput(rawValue) {
   const trimmed = rawValue.trim();
 
+  // Reject empty input
   if (trimmed === "") {
     return { valid: false, error: "Please enter a number." };
   }
 
+  // Input only allow whole numbers
   if (!/^[+-]?\d+$/.test(trimmed)) {
     return {
       valid: false,
@@ -94,6 +103,7 @@ function parseAndValidateInput(rawValue) {
 
   const parsed = Number(trimmed);
 
+  // Reject numbers too large(Max should be 9007199254740991 = 6361 × 1415987935033)
   if (!Number.isSafeInteger(parsed)) {
     return {
       valid: false,
@@ -104,7 +114,11 @@ function parseAndValidateInput(rawValue) {
   return { valid: true, value: parsed };
 }
 
+// Connects the logic to the webpage UI
 (function initApp() {
+  if (typeof document === "undefined") return;
+
+  // Grab references to HTML elements
   const form = document.getElementById("prime-form");
   const input = document.getElementById("number-input");
   const resultBadge = document.getElementById("result-badge");
@@ -115,6 +129,7 @@ function parseAndValidateInput(rawValue) {
   const MAX_HISTORY = 5;
   const history = [];
 
+  // Show History on screen
   function renderHistory() {
     historyList.innerHTML = "";
     clearHistoryBtn.classList.toggle("hidden", history.length === 0);
@@ -135,6 +150,7 @@ function parseAndValidateInput(rawValue) {
     });
   }
 
+  // Saves 5 most recent results
   function addToHistory(number, isPrime) {
     history.unshift({ number, isPrime });
     if (history.length > MAX_HISTORY) {
@@ -143,17 +159,20 @@ function parseAndValidateInput(rawValue) {
     renderHistory();
   }
 
+  // Runs when the user clicks "Check" or presses Enter
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const validation = parseAndValidateInput(input.value);
 
+    // Show an error message if the input is invalid
     if (!validation.valid) {
       resultBadge.textContent = "Invalid Input";
       resultExplanation.textContent = validation.error;
       return;
     }
 
+    // Evaluate the number and display the result
     const num = validation.value;
     const outcome = evaluatePrime(num);
 
@@ -165,8 +184,14 @@ function parseAndValidateInput(rawValue) {
     addToHistory(num, outcome.isPrime);
   });
 
+  // Clears the History list when "Clear" is clicked
   clearHistoryBtn.addEventListener("click", () => {
     history.length = 0;
     renderHistory();
   });
 })();
+
+// Exports functions for app.testing.js can run automated tests in Node.js
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { evaluatePrime, parseAndValidateInput };
+}
