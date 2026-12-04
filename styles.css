@@ -7,6 +7,18 @@
   --border: #002655;
   --accent: #0036aa;
   --accent-hover: #6c84c6;
+
+  --prime-bg: #dcfce7;
+  --prime-text: #166534;
+  --prime-border: #86efac;
+
+  --composite-bg: #fef3c7;
+  --composite-text: #92400e;
+  --composite-border: #fcd34d;
+
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --error-border: #fca5a5;
 }
 
 * {
@@ -66,6 +78,8 @@ input[type="text"] {
   flex: 1;
   padding: 0.65rem 0.85rem;
   font-size: 1rem;
+  background-color: var(--resultbg);
+  color: var(--text-primary);
   border: 1px solid var(--border);
   border-radius: 8px;
   outline: none;
@@ -100,9 +114,22 @@ button[type="submit"]:hover {
   background-color: var(--resultbg);
 }
 
-.result-placeholder {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+.result-panel.state-prime {
+  background-color: var(--prime-bg);
+  color: var(--prime-text);
+  border: 1px solid var(--prime-border);
+}
+
+.result-panel.state-composite {
+  background-color: var(--composite-bg);
+  color: var(--composite-text);
+  border: 1px solid var(--composite-border);
+}
+
+.result-panel.state-error {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
 }
 
 .result-badge {
@@ -117,7 +144,7 @@ button[type="submit"]:hover {
 
 .history-section {
   margin-top: 2rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid rgba(0, 38, 85, 0.2);
   padding-top: 1.25rem;
 }
 
@@ -139,8 +166,13 @@ button[type="submit"]:hover {
   background: none;
   border: none;
   color: var(--accent);
+  font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
 }
 
 .text-btn.hidden {
@@ -159,10 +191,19 @@ button[type="submit"]:hover {
   justify-content: space-between;
   font-size: 0.9rem;
   padding: 0.45rem 0.65rem;
-  background-color: var(--bg);
+  background-color: var(--resultbg);
+  border: 1px solid rgba(0, 38, 85, 0.15);
   border-radius: 6px;
 }
 
 .history-tag {
   font-weight: 600;
+}
+
+.history-tag.prime {
+  color: var(--prime-text);
+}
+
+.history-tag.composite {
+  color: var(--composite-text);
 }

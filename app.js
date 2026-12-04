@@ -6,7 +6,7 @@ function evaluatePrime(n) {
   if (n < 2) {
     return {
       isPrime: false,
-      reason: `${n} is not prime because prime numbers must be greater than 1.`,
+      reason: `${n} is not a prime number because prime numbers must be greater than 1.`,
       smallestFactor: null,
     };
   }
@@ -79,7 +79,7 @@ function evaluatePrime(n) {
   // The number is Prime result information
   return {
     isPrime: true,
-    reason: `${n} is prime, no divisors exist between 2 and √${n} (${limit}).`,
+    reason: `${n} is a prime number, no divisors exist between 2 and √${n} (${limit}).`,
     smallestFactor: null,
   };
 }
@@ -121,6 +121,7 @@ function parseAndValidateInput(rawValue) {
   // Grab references to HTML elements
   const form = document.getElementById("prime-form");
   const input = document.getElementById("number-input");
+  const resultPanel = document.getElementById("result-panel");
   const resultBadge = document.getElementById("result-badge");
   const resultExplanation = document.getElementById("result-explanation");
   const historyList = document.getElementById("history-list");
@@ -142,8 +143,8 @@ function parseAndValidateInput(rawValue) {
       numSpan.textContent = entry.number.toLocaleString();
 
       const statusSpan = document.createElement("span");
-      statusSpan.className = "history-tag";
-      statusSpan.textContent = entry.isPrime ? "Prime" : "Not Prime";
+      statusSpan.className = `history-tag ${entry.isPrime ? "prime" : "composite"}`;
+      statusSpan.textContent = entry.isPrime ? "Prime Number" : "Not Prime Number";
 
       li.append(numSpan, statusSpan);
       historyList.appendChild(li);
@@ -167,6 +168,7 @@ function parseAndValidateInput(rawValue) {
 
     // Show an error message if the input is invalid
     if (!validation.valid) {
+      resultPanel.className = "result-panel state-error";
       resultBadge.textContent = "Invalid Input";
       resultExplanation.textContent = validation.error;
       return;
@@ -176,9 +178,12 @@ function parseAndValidateInput(rawValue) {
     const num = validation.value;
     const outcome = evaluatePrime(num);
 
+    resultPanel.className = outcome.isPrime
+      ? "result-panel state-prime"
+      : "result-panel state-composite";
     resultBadge.textContent = outcome.isPrime
-      ? `${num.toLocaleString()} is Prime Number!`
-      : `${num.toLocaleString()} is NOT Prime Number!`;
+      ? `${num.toLocaleString()} is a Prime Number!`
+      : `${num.toLocaleString()} is NOT a Prime Number!`;
     resultExplanation.textContent = outcome.reason;
 
     addToHistory(num, outcome.isPrime);
